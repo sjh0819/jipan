@@ -1,0 +1,56 @@
+# Operating-system metadata
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+
+# Local archives and backup exports
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tgz
+
+# Unreferenced root-level working images; runtime assets live under assets/
+/*.png
+/*.jpg
+/*.jpeg
+PineTools.com_*/
+
+# Python generated files and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# JavaScript dependencies, generated output, and test artifacts
+node_modules/
+dist/
+build/
+coverage/
+playwright-report/
+test-results/
+.cache/
+.parcel-cache/
+
+# Local environment and secret files
+.env
+.env.*
+!.env.example
+
+# Logs, editor swaps, and temporary backups
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+
+# IDE-local state
+.idea/
+.vscode/
