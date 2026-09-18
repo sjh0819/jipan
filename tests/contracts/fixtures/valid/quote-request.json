@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "jipan.quote-request/0.1",
+  "documentType": "QUOTE_REQUEST",
+  "quoteRequestId": "quote-request:demo-001",
+  "projectId": "project:demo-001",
+  "specRef": {
+    "projectSpecSchemaVersion": "jipan.project-spec/0.1",
+    "specVersion": "0.1.0",
+    "specHash": "sha256:603376602f76b36859dc08b04c99c276fad289a02b88b5119ec8a63965c63c8b",
+    "approvedAt": "2026-09-18T01:10:00Z"
+  },
+  "status": "OPEN",
+  "requestedLineItems": [
+    {
+      "lineItemId": "line-item:floor-001",
+      "pricingRequired": true,
+      "quantityPolicy": "USE_SPEC",
+      "substitutionPolicy": "DECLARED_ONLY"
+    },
+    {
+      "lineItemId": "line-item:bath-waterproof-001",
+      "pricingRequired": true,
+      "quantityPolicy": "VERIFY_ON_SITE",
+      "substitutionPolicy": "NOT_ALLOWED"
+    }
+  ],
+  "pricingRequirements": {
+    "lineItemPricingRequired": true,
+    "exceptionsRequired": true,
+    "exclusionsRequired": true,
+    "substitutionsRequired": true,
+    "siteVerificationConditionsRequired": true
+  },
+  "taxTreatment": "VAT_SEPARATE",
+  "currency": "KRW",
+  "deadline": "2026-09-25T09:00:00Z",
+  "attachments": [
+    {
+      "attachmentId": "attachment:brief-001",
+      "kind": "BRIEF",
+      "fileName": "jipan-brief-demo.pdf",
+      "contentHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "accessRef": "attachment-store:brief-001"
+    }
+  ],
+  "createdAt": "2026-09-18T01:20:00Z",
+  "revision": 1
+}

@@ -1,0 +1,7 @@
+{
+  "caseId": "prototype-misclassified-as-contractor-quote",
+  "target": "contractorQuote",
+  "baseFixture": "../valid/contractor-quote.json",
+  "mutation": { "operation": "set", "path": "classification", "value": "PROTOTYPE_SAMPLE" },
+  "expectedErrorCode": "CONTRACTOR_QUOTE_CLASSIFICATION"
+}

@@ -1,0 +1,11 @@
+{
+  "caseId": "quote-request-spec-hash-mismatch",
+  "target": "quoteRequest",
+  "baseFixture": "../valid/quote-request.json",
+  "mutation": {
+    "operation": "set",
+    "path": "specRef.specHash",
+    "value": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  },
+  "expectedErrorCode": "SPEC_HASH_MISMATCH"
+}

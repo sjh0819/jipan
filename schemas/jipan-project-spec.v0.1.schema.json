@@ -1,0 +1,336 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.jipan.kr/jipan-project-spec.v0.1.schema.json",
+  "title": "JIPAN ProjectSpec v0.1",
+  "description": "고객 선택을 견적 가능한 공사조건으로 고정하는 source of truth. 공사 브리프는 이 문서에서 파생되며 원본이 아니다.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "documentType",
+    "projectId",
+    "specVersion",
+    "specHash",
+    "status",
+    "home",
+    "customerIntent",
+    "scope",
+    "lineItems",
+    "vrSelections",
+    "estimate",
+    "approval",
+    "versionMetadata"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "jipan.project-spec/0.1" },
+    "documentType": { "const": "JIPAN_PROJECT_SPEC" },
+    "projectId": { "$ref": "#/$defs/stableId" },
+    "specVersion": { "$ref": "#/$defs/semanticVersion" },
+    "specHash": { "$ref": "#/$defs/sha256" },
+    "status": {
+      "enum": ["DRAFT", "READY_FOR_QUOTE", "APPROVED", "SUPERSEDED", "ARCHIVED"]
+    },
+    "home": { "$ref": "#/$defs/home" },
+    "customerIntent": { "$ref": "#/$defs/customerIntent" },
+    "scope": { "$ref": "#/$defs/scope" },
+    "lineItems": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/lineItem" },
+      "minItems": 1
+    },
+    "vrSelections": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/vrSelection" }
+    },
+    "estimate": {
+      "oneOf": [
+        { "type": "null" },
+        { "$ref": "#/$defs/estimate" }
+      ]
+    },
+    "approval": { "$ref": "#/$defs/approval" },
+    "versionMetadata": { "$ref": "#/$defs/versionMetadata" }
+  },
+  "$defs": {
+    "stableId": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9._:-]{2,127}$"
+    },
+    "semanticVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "unit": {
+      "enum": ["M2", "M", "EA", "LOCATION", "ROOM", "UNIT", "SET", "LOT", "DAY"]
+    },
+    "home": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "apartmentId",
+        "complexName",
+        "address",
+        "unitTypeId",
+        "area",
+        "measurementVersion",
+        "verificationStatus"
+      ],
+      "properties": {
+        "apartmentId": { "$ref": "#/$defs/stableId" },
+        "complexName": { "type": "string", "minLength": 1 },
+        "address": { "type": "string", "minLength": 1 },
+        "unitTypeId": { "$ref": "#/$defs/stableId" },
+        "area": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["exclusiveM2", "supplyM2"],
+          "properties": {
+            "exclusiveM2": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+            "supplyM2": { "type": ["number", "null"], "exclusiveMinimum": 0 }
+          },
+          "anyOf": [
+            { "required": ["exclusiveM2"], "properties": { "exclusiveM2": { "type": "number" } } },
+            { "required": ["supplyM2"], "properties": { "supplyM2": { "type": "number" } } }
+          ]
+        },
+        "measurementVersion": { "type": ["string", "null"], "minLength": 1 },
+        "verificationStatus": {
+          "enum": ["PROTOTYPE", "UNVERIFIED", "PARTIALLY_VERIFIED", "VERIFIED", "REJECTED"]
+        }
+      }
+    },
+    "customerIntent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["style", "needs", "budget", "priority", "mustItems", "niceItems", "keepItems"],
+      "properties": {
+        "style": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["styleId", "label"],
+          "properties": {
+            "styleId": { "$ref": "#/$defs/stableId" },
+            "label": { "type": "string", "minLength": 1 }
+          }
+        },
+        "needs": { "$ref": "#/$defs/idArray" },
+        "budget": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["classification", "amount", "currency"],
+          "properties": {
+            "classification": { "const": "CUSTOMER_BUDGET" },
+            "amount": { "type": "number", "minimum": 0 },
+            "currency": { "$ref": "#/$defs/currency" },
+            "notes": { "type": ["string", "null"] }
+          }
+        },
+        "priority": { "$ref": "#/$defs/stableId" },
+        "mustItems": { "$ref": "#/$defs/idArray" },
+        "niceItems": { "$ref": "#/$defs/idArray" },
+        "keepItems": { "$ref": "#/$defs/idArray" }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "selectedSpaceIds", "excludedSpaceIds"],
+      "properties": {
+        "mode": { "enum": ["WHOLE_HOME", "PARTIAL"] },
+        "selectedSpaceIds": { "$ref": "#/$defs/idArray" },
+        "excludedSpaceIds": { "$ref": "#/$defs/idArray" }
+      }
+    },
+    "idArray": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/stableId" },
+      "uniqueItems": true
+    },
+    "material": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["selectionStatus", "materialId", "gradeId", "productId"],
+      "properties": {
+        "selectionStatus": { "enum": ["NOT_APPLICABLE", "TO_VERIFY", "SELECTED"] },
+        "materialId": { "oneOf": [{ "$ref": "#/$defs/stableId" }, { "type": "null" }] },
+        "gradeId": { "oneOf": [{ "$ref": "#/$defs/stableId" }, { "type": "null" }] },
+        "productId": { "oneOf": [{ "$ref": "#/$defs/stableId" }, { "type": "null" }] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "selectionStatus": { "const": "SELECTED" } }, "required": ["selectionStatus"] },
+          "then": { "properties": { "materialId": { "$ref": "#/$defs/stableId" } } }
+        },
+        {
+          "if": { "properties": { "selectionStatus": { "const": "NOT_APPLICABLE" } }, "required": ["selectionStatus"] },
+          "then": {
+            "properties": {
+              "materialId": { "type": "null" },
+              "gradeId": { "type": "null" },
+              "productId": { "type": "null" }
+            }
+          }
+        }
+      ]
+    },
+    "quantity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "value", "unit", "basis", "sourceRef"],
+      "properties": {
+        "status": { "enum": ["TO_VERIFY", "VERIFIED", "NOT_APPLICABLE"] },
+        "value": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+        "unit": { "oneOf": [{ "$ref": "#/$defs/unit" }, { "type": "null" }] },
+        "basis": {
+          "enum": ["SITE_MEASUREMENT", "UNIT_PLAN", "CUSTOMER_INPUT", "COUNT", "CATALOG_RULE", "NOT_APPLICABLE"]
+        },
+        "sourceRef": { "type": ["string", "null"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "TO_VERIFY" } }, "required": ["status"] },
+          "then": { "properties": { "value": { "type": "null" } } }
+        },
+        {
+          "if": { "properties": { "status": { "const": "VERIFIED" } }, "required": ["status"] },
+          "then": {
+            "properties": {
+              "value": { "type": "number", "exclusiveMinimum": 0 },
+              "unit": { "$ref": "#/$defs/unit" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "status": { "const": "NOT_APPLICABLE" } }, "required": ["status"] },
+          "then": {
+            "properties": {
+              "value": { "type": "null" },
+              "unit": { "type": "null" },
+              "basis": { "const": "NOT_APPLICABLE" }
+            }
+          }
+        }
+      ]
+    },
+    "lineItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lineItemId",
+        "spaceId",
+        "workCategoryId",
+        "workItemId",
+        "requirement",
+        "material",
+        "optionIds",
+        "quantity",
+        "includedWorkIds",
+        "excludedWorkIds",
+        "siteVerificationRequired",
+        "selectionRefs"
+      ],
+      "properties": {
+        "lineItemId": { "$ref": "#/$defs/stableId" },
+        "spaceId": { "$ref": "#/$defs/stableId" },
+        "workCategoryId": { "$ref": "#/$defs/stableId" },
+        "workItemId": { "$ref": "#/$defs/stableId" },
+        "requirement": { "enum": ["INCLUDED", "OPTIONAL", "EXCLUDED"] },
+        "material": { "$ref": "#/$defs/material" },
+        "optionIds": { "$ref": "#/$defs/idArray" },
+        "quantity": { "$ref": "#/$defs/quantity" },
+        "includedWorkIds": { "$ref": "#/$defs/idArray" },
+        "excludedWorkIds": { "$ref": "#/$defs/idArray" },
+        "siteVerificationRequired": { "type": "boolean" },
+        "selectionRefs": { "$ref": "#/$defs/idArray" }
+      }
+    },
+    "vrSelection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "selectionId",
+        "classification",
+        "sceneId",
+        "hotspotId",
+        "optionId",
+        "materialId",
+        "linkedLineItemIds",
+        "selectedAt"
+      ],
+      "properties": {
+        "selectionId": { "$ref": "#/$defs/stableId" },
+        "classification": { "const": "VR_SELECTION" },
+        "sceneId": { "$ref": "#/$defs/stableId" },
+        "hotspotId": { "$ref": "#/$defs/stableId" },
+        "optionId": { "oneOf": [{ "$ref": "#/$defs/stableId" }, { "type": "null" }] },
+        "materialId": { "oneOf": [{ "$ref": "#/$defs/stableId" }, { "type": "null" }] },
+        "linkedLineItemIds": { "$ref": "#/$defs/idArray" },
+        "selectedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "estimate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "estimateId",
+        "classification",
+        "currency",
+        "lowAmount",
+        "highAmount",
+        "basisVersion",
+        "assumptionIds",
+        "excludedCostIds",
+        "generatedAt"
+      ],
+      "properties": {
+        "estimateId": { "$ref": "#/$defs/stableId" },
+        "classification": { "enum": ["PROTOTYPE_SAMPLE", "JIPAN_ESTIMATE"] },
+        "currency": { "$ref": "#/$defs/currency" },
+        "lowAmount": { "type": "number", "minimum": 0 },
+        "highAmount": { "type": "number", "minimum": 0 },
+        "basisVersion": { "type": "string", "minLength": 1 },
+        "assumptionIds": { "$ref": "#/$defs/idArray" },
+        "excludedCostIds": { "$ref": "#/$defs/idArray" },
+        "generatedAt": { "type": "string", "format": "date-time" },
+        "validUntil": { "type": ["string", "null"], "format": "date-time" }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "customerApprovedAt", "approvedSpecVersion", "approvedSpecHash"],
+      "properties": {
+        "status": { "enum": ["DRAFT", "PENDING", "APPROVED", "REVOKED"] },
+        "customerApprovedAt": { "type": ["string", "null"], "format": "date-time" },
+        "approvedSpecVersion": {
+          "oneOf": [{ "$ref": "#/$defs/semanticVersion" }, { "type": "null" }]
+        },
+        "approvedSpecHash": {
+          "oneOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }]
+        }
+      }
+    },
+    "versionMetadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["createdAt", "createdBy", "previousSpecVersion", "changeReason", "immutableAfterApproval"],
+      "properties": {
+        "createdAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "$ref": "#/$defs/stableId" },
+        "previousSpecVersion": {
+          "oneOf": [{ "$ref": "#/$defs/semanticVersion" }, { "type": "null" }]
+        },
+        "changeReason": { "type": "string", "minLength": 1 },
+        "immutableAfterApproval": { "const": true }
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "caseId": "to-verify-cannot-have-confirmed-value",
+  "target": "projectSpec",
+  "baseFixture": "../valid/project-spec.json",
+  "mutation": { "operation": "set", "path": "lineItems.1.quantity.value", "value": 12.5 },
+  "expectedErrorCode": "QUANTITY_TO_VERIFY_VALUE"
+}

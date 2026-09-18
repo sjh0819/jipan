@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.jipan.kr/jipan-contractor-quote.v0.1.schema.json",
+  "title": "JIPAN ContractorQuote v0.1",
+  "description": "시공사가 특정 QuoteRequest와 ProjectSpec 버전에 제출하는 구조화 견적. Prototype 또는 집안 예상범위를 이 문서로 가장할 수 없다.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "documentType",
+    "classification",
+    "quoteId",
+    "contractorId",
+    "quoteRequestId",
+    "specVersion",
+    "specHash",
+    "status",
+    "currency",
+    "lineItems",
+    "exceptions",
+    "exclusions",
+    "siteVerificationConditions",
+    "vat",
+    "preTaxTotal",
+    "total",
+    "schedule",
+    "duration",
+    "paymentTerms",
+    "validity",
+    "submittedAt",
+    "revision"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "jipan.contractor-quote/0.1" },
+    "documentType": { "const": "CONTRACTOR_QUOTE" },
+    "classification": { "const": "CONTRACTOR_QUOTE" },
+    "quoteId": { "$ref": "#/$defs/stableId" },
+    "contractorId": { "$ref": "#/$defs/stableId" },
+    "quoteRequestId": { "$ref": "#/$defs/stableId" },
+    "specVersion": { "$ref": "#/$defs/semanticVersion" },
+    "specHash": { "$ref": "#/$defs/sha256" },
+    "status": { "enum": ["DRAFT", "SUBMITTED", "REVISED", "WITHDRAWN", "EXPIRED"] },
+    "currency": { "$ref": "#/$defs/currency" },
+    "lineItems": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/quotedLineItem" }
+    },
+    "exceptions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/condition" }
+    },
+    "exclusions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/condition" }
+    },
+    "siteVerificationConditions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/siteCondition" }
+    },
+    "vat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["treatment", "rate", "amount"],
+      "properties": {
+        "treatment": { "enum": ["VAT_EXCLUDED", "VAT_INCLUDED", "VAT_SEPARATE"] },
+        "rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "amount": { "type": "number", "minimum": 0 }
+      }
+    },
+    "preTaxTotal": { "type": "number", "minimum": 0 },
+    "total": { "type": "number", "minimum": 0 },
+    "schedule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["proposedStartDate", "proposedEndDate", "notes"],
+      "properties": {
+        "proposedStartDate": { "type": "string", "format": "date" },
+        "proposedEndDate": { "type": "string", "format": "date" },
+        "notes": { "type": ["string", "null"] }
+      }
+    },
+    "duration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "unit"],
+      "properties": {
+        "value": { "type": "integer", "minimum": 1 },
+        "unit": { "enum": ["CALENDAR_DAY", "BUSINESS_DAY"] }
+      }
+    },
+    "paymentTerms": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["termId", "milestone", "percent", "dueDescription"],
+        "properties": {
+          "termId": { "$ref": "#/$defs/stableId" },
+          "milestone": { "enum": ["CONTRACT", "START", "PROGRESS", "COMPLETION", "OTHER"] },
+          "percent": { "type": "number", "exclusiveMinimum": 0, "maximum": 100 },
+          "dueDescription": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "validity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["validFrom", "validUntil"],
+      "properties": {
+        "validFrom": { "type": "string", "format": "date-time" },
+        "validUntil": { "type": "string", "format": "date-time" }
+      }
+    },
+    "submittedAt": { "type": "string", "format": "date-time" },
+    "revision": { "type": "integer", "minimum": 1 }
+  },
+  "$defs": {
+    "stableId": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9._:-]{2,127}$"
+    },
+    "semanticVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "unit": {
+      "enum": ["M2", "M", "EA", "LOCATION", "ROOM", "UNIT", "SET", "LOT", "DAY"]
+    },
+    "substitution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["originalMaterialId", "proposedMaterialId", "reason", "priceImpact"],
+      "properties": {
+        "originalMaterialId": { "oneOf": [{ "$ref": "#/$defs/stableId" }, { "type": "null" }] },
+        "proposedMaterialId": { "$ref": "#/$defs/stableId" },
+        "reason": { "type": "string", "minLength": 1 },
+        "priceImpact": { "type": "number" }
+      }
+    },
+    "quotedLineItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lineItemId",
+        "quantity",
+        "unit",
+        "quantityStatus",
+        "materialCost",
+        "laborCost",
+        "expenseCost",
+        "subtotal",
+        "substitution",
+        "exceptionIds",
+        "exclusionIds",
+        "siteVerificationConditionIds"
+      ],
+      "properties": {
+        "lineItemId": { "$ref": "#/$defs/stableId" },
+        "quantity": { "type": "number", "exclusiveMinimum": 0 },
+        "unit": { "$ref": "#/$defs/unit" },
+        "quantityStatus": { "enum": ["REQUESTED", "CONTRACTOR_ESTIMATE", "SITE_VERIFIED"] },
+        "materialCost": { "type": "number", "minimum": 0 },
+        "laborCost": { "type": "number", "minimum": 0 },
+        "expenseCost": { "type": "number", "minimum": 0 },
+        "subtotal": { "type": "number", "minimum": 0 },
+        "substitution": {
+          "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/substitution" }]
+        },
+        "exceptionIds": { "$ref": "#/$defs/idArray" },
+        "exclusionIds": { "$ref": "#/$defs/idArray" },
+        "siteVerificationConditionIds": { "$ref": "#/$defs/idArray" }
+      }
+    },
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["conditionId", "lineItemIds", "description", "costImpact"],
+      "properties": {
+        "conditionId": { "$ref": "#/$defs/stableId" },
+        "lineItemIds": { "$ref": "#/$defs/idArray" },
+        "description": { "type": "string", "minLength": 1 },
+        "costImpact": { "type": ["number", "null"] }
+      }
+    },
+    "siteCondition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["conditionId", "lineItemIds", "checkItemId", "resolutionRule"],
+      "properties": {
+        "conditionId": { "$ref": "#/$defs/stableId" },
+        "lineItemIds": { "$ref": "#/$defs/idArray" },
+        "checkItemId": { "$ref": "#/$defs/stableId" },
+        "resolutionRule": { "type": "string", "minLength": 1 }
+      }
+    },
+    "idArray": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/stableId" },
+      "uniqueItems": true
+    }
+  }
+}

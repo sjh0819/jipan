@@ -1,0 +1,7 @@
+{
+  "caseId": "missing-required-project-id",
+  "target": "projectSpec",
+  "baseFixture": "../valid/project-spec.json",
+  "mutation": { "operation": "delete", "path": "projectId" },
+  "expectedErrorCode": "SCHEMA_REQUIRED"
+}

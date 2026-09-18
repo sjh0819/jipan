@@ -1,0 +1,7 @@
+{
+  "caseId": "contractor-quote-line-item-not-requested",
+  "target": "contractorQuote",
+  "baseFixture": "../valid/contractor-quote.json",
+  "mutation": { "operation": "set", "path": "lineItems.1.lineItemId", "value": "line-item:not-requested" },
+  "expectedErrorCode": "QUOTE_LINE_NOT_REQUESTED"
+}

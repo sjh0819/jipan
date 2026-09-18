@@ -1,0 +1,7 @@
+{
+  "caseId": "quote-request-spec-version-mismatch",
+  "target": "quoteRequest",
+  "baseFixture": "../valid/quote-request.json",
+  "mutation": { "operation": "set", "path": "specRef.specVersion", "value": "0.2.0" },
+  "expectedErrorCode": "SPEC_VERSION_MISMATCH"
+}

@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "jipan.cost-db-mapping/0.1",
+  "mappingId": "mapping:aether-cost-db-v0.3",
+  "sourceWorkbook": "data/AETHER_COST_DB_v0.3.xlsx",
+  "sourceWorkbookSha256": "6D9F79B0325DBF0025159136479289177020A94A60930E5E80146ED25D9FB6E9",
+  "sourceCatalog": {
+    "sheet": "Cost_Items_v02",
+    "headerRange": "A1:Q1",
+    "dataRange": "A2:Q51",
+    "expectedItemCount": 50,
+    "sourceVersionCaution": "파일명은 v0.3이지만 workbook README 표기는 v0.1이다. 단일 공식 버전으로 승격하기 전 확인이 필요하다."
+  },
+  "mappingStatusDefinitions": {
+    "MAPPED": "원본 의미와 canonical 항목의 범위가 같고 검증 근거가 기록된 상태",
+    "PARTIAL": "후보 관계는 확인되지만 하나의 항목이 여러 항목으로 분해되거나 일부 범위만 일치하는 상태",
+    "UNVERIFIED": "기계적으로 연결할 수 있으나 원문, 품셈, 수량 기준 또는 책임 범위를 검증하지 않은 상태",
+    "BLOCKED": "필수 출처나 전문 검토가 없어 현재 연결을 진행할 수 없는 상태"
+  },
+  "unitMappings": [
+    { "sourceUnit": "㎡", "canonicalUnit": "M2", "mappingStatus": "MAPPED" },
+    { "sourceUnit": "m", "canonicalUnit": "M", "mappingStatus": "MAPPED" },
+    { "sourceUnit": "개", "canonicalUnit": "EA", "mappingStatus": "MAPPED" },
+    { "sourceUnit": "개소", "canonicalUnit": "LOCATION", "mappingStatus": "MAPPED" },
+    { "sourceUnit": "실", "canonicalUnit": "ROOM", "mappingStatus": "MAPPED" },
+    { "sourceUnit": "대", "canonicalUnit": "UNIT", "mappingStatus": "MAPPED" }
+  ],
+  "catalogMappings": [
+    { "sourceWorkItemId": "DEM-01", "canonicalWorkItemId": "work-item:DEM-01", "space": "전체", "workCategory": "철거", "name": "벽지/마감재 철거", "sourceUnit": "㎡", "canonicalUnit": "M2", "quantityBasis": "시공 벽·천장 면적", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["D01"] },
+    { "sourceWorkItemId": "DEM-02", "canonicalWorkItemId": "work-item:DEM-02", "space": "전체", "workCategory": "철거", "name": "바닥재 철거", "sourceUnit": "㎡", "canonicalUnit": "M2", "quantityBasis": "바닥 면적", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["D01"] },
+    { "sourceWorkItemId": "DEM-03", "canonicalWorkItemId": "work-item:DEM-03", "space": "욕실", "workCategory": "철거", "name": "욕실 타일·도기 철거", "sourceUnit": "실", "canonicalUnit": "ROOM", "quantityBasis": "욕실 개수", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["D01"] },
+    { "sourceWorkItemId": "DEM-04", "canonicalWorkItemId": "work-item:DEM-04", "space": "주방", "workCategory": "철거", "name": "주방가구 철거", "sourceUnit": "m", "canonicalUnit": "M", "quantityBasis": "주방가구 길이", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["D01"] },
+    { "sourceWorkItemId": "DEM-05", "canonicalWorkItemId": "work-item:DEM-05", "space": "전체", "workCategory": "철거", "name": "가벽/천장 철거", "sourceUnit": "㎡", "canonicalUnit": "M2", "quantityBasis": "철거 면적", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["D01"] },
+
+    { "sourceWorkItemId": "CAR-01", "canonicalWorkItemId": "work-item:CAR-01", "space": "전체", "workCategory": "목공", "name": "경량/목재 가벽 신설", "sourceUnit": "㎡", "canonicalUnit": "M2", "quantityBasis": "가벽 면적", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["C01"] },
+    { "sourceWorkItemId": "CAR-02", "canonicalWorkItemId": "work-item:CAR-02", "space": "거실", "workCategory": "목공", "name": "우물천장/간접등 박스", "sourceUnit": "m", "canonicalUnit": "M", "quantityBasis": "둘레 길이", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["C01"] },
+    { "sourceWorkItemId": "CAR-03", "canonicalWorkItemId": "work-item:CAR-03", "space": "전체", "workCategory": "목공", "name": "문틀/몰딩 보수·교체", "sourceUnit": "m", "canonicalUnit": "M", "quantityBasis": "문틀·몰딩 길이", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["C01"] },
+    { "sourceWorkItemId": "CAR-04", "canonicalWorkItemId": "work-item:CAR-04", "space": "현관", "workCategory": "목공", "name": "현관 파티션/중문 보강", "sourceUnit": "개소", "canonicalUnit": "LOCATION", "quantityBasis": "개소 수", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["C01"] },
+
+    { "sourceWorkItemId": "WAT-01", "canonicalWorkItemId": "work-item:WAT-01", "space": "욕실", "workCategory": "방수", "name": "욕실 바닥 방수", "sourceUnit": "㎡", "canonicalUnit": "M2", "quantityBasis": "욕실 바닥면적", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["W01"] },
+    { "sourceWorkItemId": "WAT-02", "canonicalWorkItemId": "work-item:WAT-02", "space": "욕실", "workCategory": "방수", "name": "욕실 벽체 방수", "sourceUnit": "㎡", "canonicalUnit": "M2", "quantityBasis": "습식 벽면적", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["W01"] },
+    { "sourceWorkItemId": "WAT-03", "canonicalWorkItemId": "work-item:WAT-03", "space": "발코니", "workCategory": "방수", "name": "발코니/다용도실 방수", "sourceUnit": "㎡", "canonicalUnit": "M2", "quantityBasis": "바닥면적", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["W01"] },
+
+    { "sourceWorkItemId": "PLS-01", "canonicalWorkItemId": "work-item:PLS-01", "space": "전체", "workCategory": "미장", "name": "바닥 미장/레벨링", "sourceUnit": "㎡", "canonicalUnit": "M2", "quantityBasis": "바닥면적", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["P01"] },
+    { "sourceWorkItemId": "PLS-02", "canonicalWorkItemId": "work-item:PLS-02", "space": "욕실", "workCategory": "미장", "name": "욕실 구배/바탕 미장", "sourceUnit": "㎡", "canonicalUnit": "M2", "quantityBasis": "욕실 바닥면적", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["P01"] },
+
+    { "sourceWorkItemId": "TIL-01", "canonicalWorkItemId": "work-item:TIL-01", "space": "욕실", "workCategory": "타일", "name": "욕실 벽 타일", "sourceUnit": "㎡", "canonicalUnit": "M2", "quantityBasis": "벽 타일면적", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["T01"] },
+    { "sourceWorkItemId": "TIL-02", "canonicalWorkItemId": "work-item:TIL-02", "space": "욕실", "workCategory": "타일", "name": "욕실 바닥 타일", "sourceUnit": "㎡", "canonicalUnit": "M2", "quantityBasis": "바닥면적", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["T01"] },
+    { "sourceWorkItemId": "TIL-03", "canonicalWorkItemId": "work-item:TIL-03", "space": "주방", "workCategory": "타일", "name": "주방 미드웨이 타일", "sourceUnit": "㎡", "canonicalUnit": "M2", "quantityBasis": "벽면적", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["T01"] },
+    { "sourceWorkItemId": "TIL-04", "canonicalWorkItemId": "work-item:TIL-04", "space": "현관", "workCategory": "타일", "name": "현관 바닥 타일", "sourceUnit": "㎡", "canonicalUnit": "M2", "quantityBasis": "현관면적", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["T01"] },
+    { "sourceWorkItemId": "TIL-05", "canonicalWorkItemId": "work-item:TIL-05", "space": "발코니", "workCategory": "타일", "name": "발코니 바닥 타일", "sourceUnit": "㎡", "canonicalUnit": "M2", "quantityBasis": "발코니면적", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["T01"] },
+
+    { "sourceWorkItemId": "PNT-01", "canonicalWorkItemId": "work-item:PNT-01", "space": "전체", "workCategory": "도장", "name": "벽체 수성도장", "sourceUnit": "㎡", "canonicalUnit": "M2", "quantityBasis": "도장 벽면적", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["F01"] },
+    { "sourceWorkItemId": "PNT-02", "canonicalWorkItemId": "work-item:PNT-02", "space": "전체", "workCategory": "도장", "name": "천장 수성도장", "sourceUnit": "㎡", "canonicalUnit": "M2", "quantityBasis": "천장면적", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["F01"] },
+    { "sourceWorkItemId": "PNT-03", "canonicalWorkItemId": "work-item:PNT-03", "space": "전체", "workCategory": "도장", "name": "문/몰딩 도장", "sourceUnit": "개소", "canonicalUnit": "LOCATION", "quantityBasis": "문/몰딩 수량", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["F01"] },
+
+    { "sourceWorkItemId": "WAL-01", "canonicalWorkItemId": "work-item:WAL-01", "space": "전체", "workCategory": "도배", "name": "벽 실크벽지", "sourceUnit": "㎡", "canonicalUnit": "M2", "quantityBasis": "벽면적", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["P02"] },
+    { "sourceWorkItemId": "WAL-02", "canonicalWorkItemId": "work-item:WAL-02", "space": "전체", "workCategory": "도배", "name": "천장 벽지", "sourceUnit": "㎡", "canonicalUnit": "M2", "quantityBasis": "천장면적", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["P02"] },
+
+    { "sourceWorkItemId": "FLR-01", "canonicalWorkItemId": "work-item:FLR-01", "space": "전체", "workCategory": "바닥", "name": "강마루/마루 시공", "sourceUnit": "㎡", "canonicalUnit": "M2", "quantityBasis": "바닥면적", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["I01"] },
+    { "sourceWorkItemId": "FLR-02", "canonicalWorkItemId": "work-item:FLR-02", "space": "전체", "workCategory": "바닥", "name": "장판/LVT 시공", "sourceUnit": "㎡", "canonicalUnit": "M2", "quantityBasis": "바닥면적", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["I01"] },
+
+    { "sourceWorkItemId": "FIL-01", "canonicalWorkItemId": "work-item:FIL-01", "space": "주방", "workCategory": "필름", "name": "주방가구 인테리어필름", "sourceUnit": "㎡", "canonicalUnit": "M2", "quantityBasis": "가구 표면적", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["I01"] },
+    { "sourceWorkItemId": "FIL-02", "canonicalWorkItemId": "work-item:FIL-02", "space": "전체", "workCategory": "필름", "name": "문/문틀 필름", "sourceUnit": "개소", "canonicalUnit": "LOCATION", "quantityBasis": "문 수량", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["I01"] },
+    { "sourceWorkItemId": "FIL-03", "canonicalWorkItemId": "work-item:FIL-03", "space": "전체", "workCategory": "필름", "name": "샷시 프레임 필름", "sourceUnit": "m", "canonicalUnit": "M", "quantityBasis": "프레임 길이", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["I01"] },
+
+    { "sourceWorkItemId": "PLB-01", "canonicalWorkItemId": "work-item:PLB-01", "space": "욕실", "workCategory": "설비", "name": "급수/급탕 배관 변경", "sourceUnit": "m", "canonicalUnit": "M", "quantityBasis": "배관 길이", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["PL01"] },
+    { "sourceWorkItemId": "PLB-02", "canonicalWorkItemId": "work-item:PLB-02", "space": "욕실", "workCategory": "설비", "name": "배수 배관 변경", "sourceUnit": "m", "canonicalUnit": "M", "quantityBasis": "배관 길이", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["PL01"] },
+    { "sourceWorkItemId": "PLB-03", "canonicalWorkItemId": "work-item:PLB-03", "space": "주방", "workCategory": "설비", "name": "싱크 급배수 위치 조정", "sourceUnit": "개소", "canonicalUnit": "LOCATION", "quantityBasis": "개소 수", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["PL01"] },
+
+    { "sourceWorkItemId": "SAN-01", "canonicalWorkItemId": "work-item:SAN-01", "space": "욕실", "workCategory": "위생기구", "name": "양변기 교체", "sourceUnit": "개", "canonicalUnit": "EA", "quantityBasis": "수량", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": [] },
+    { "sourceWorkItemId": "SAN-02", "canonicalWorkItemId": "work-item:SAN-02", "space": "욕실", "workCategory": "위생기구", "name": "세면대/수전 교체", "sourceUnit": "개", "canonicalUnit": "EA", "quantityBasis": "수량", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": [] },
+    { "sourceWorkItemId": "SAN-03", "canonicalWorkItemId": "work-item:SAN-03", "space": "욕실", "workCategory": "위생기구", "name": "샤워수전/해바라기 교체", "sourceUnit": "개", "canonicalUnit": "EA", "quantityBasis": "수량", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": [] },
+
+    { "sourceWorkItemId": "KIT-01", "canonicalWorkItemId": "work-item:KIT-01", "space": "주방", "workCategory": "가구", "name": "싱크대 하부/상부장", "sourceUnit": "m", "canonicalUnit": "M", "quantityBasis": "가구 길이", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["I01"] },
+    { "sourceWorkItemId": "KIT-02", "canonicalWorkItemId": "work-item:KIT-02", "space": "주방", "workCategory": "가구", "name": "주방 상판", "sourceUnit": "m", "canonicalUnit": "M", "quantityBasis": "상판 길이", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["I01"] },
+    { "sourceWorkItemId": "KIT-03", "canonicalWorkItemId": "work-item:KIT-03", "space": "주방", "workCategory": "가구", "name": "아일랜드/식탁 일체형", "sourceUnit": "m", "canonicalUnit": "M", "quantityBasis": "길이", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["I01"] },
+    { "sourceWorkItemId": "KIT-04", "canonicalWorkItemId": "work-item:KIT-04", "space": "주방", "workCategory": "가전", "name": "빌트인 가전 설치", "sourceUnit": "개", "canonicalUnit": "EA", "quantityBasis": "수량", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["I01"] },
+
+    { "sourceWorkItemId": "STO-01", "canonicalWorkItemId": "work-item:STO-01", "space": "침실", "workCategory": "가구", "name": "붙박이장", "sourceUnit": "m", "canonicalUnit": "M", "quantityBasis": "장 길이", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["I01"] },
+    { "sourceWorkItemId": "STO-02", "canonicalWorkItemId": "work-item:STO-02", "space": "현관", "workCategory": "가구", "name": "신발장/현관장", "sourceUnit": "m", "canonicalUnit": "M", "quantityBasis": "장 길이", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["I01"] },
+
+    { "sourceWorkItemId": "DOR-01", "canonicalWorkItemId": "work-item:DOR-01", "space": "전체", "workCategory": "창호/도어", "name": "방문/문틀 교체", "sourceUnit": "개", "canonicalUnit": "EA", "quantityBasis": "문 개수", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["WD01"] },
+    { "sourceWorkItemId": "DOR-02", "canonicalWorkItemId": "work-item:DOR-02", "space": "현관", "workCategory": "창호/도어", "name": "중문 설치", "sourceUnit": "개소", "canonicalUnit": "LOCATION", "quantityBasis": "개소 수", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["WD01"] },
+    { "sourceWorkItemId": "WIN-01", "canonicalWorkItemId": "work-item:WIN-01", "space": "전체", "workCategory": "창호/도어", "name": "창호 교체", "sourceUnit": "㎡", "canonicalUnit": "M2", "quantityBasis": "창호 면적", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": ["WD01"] },
+
+    { "sourceWorkItemId": "ELE-01", "canonicalWorkItemId": "work-item:ELE-01", "space": "전체", "workCategory": "전기", "name": "콘센트/스위치 교체·증설", "sourceUnit": "개", "canonicalUnit": "EA", "quantityBasis": "개소 수", "mappingStatus": "BLOCKED", "legacyEstimatorCandidateIds": [], "blockReason": "Workbook에 전기 관련 직종 매핑 추가 필요가 명시되어 있다." },
+    { "sourceWorkItemId": "ELE-02", "canonicalWorkItemId": "work-item:ELE-02", "space": "전체", "workCategory": "전기", "name": "조명 배선/회로 조정", "sourceUnit": "개소", "canonicalUnit": "LOCATION", "quantityBasis": "조명 개소", "mappingStatus": "BLOCKED", "legacyEstimatorCandidateIds": [], "blockReason": "Workbook에 전기 관련 직종 매핑 추가 필요가 명시되어 있다." },
+    { "sourceWorkItemId": "LGT-01", "canonicalWorkItemId": "work-item:LGT-01", "space": "거실", "workCategory": "조명", "name": "다운라이트/매입등", "sourceUnit": "개", "canonicalUnit": "EA", "quantityBasis": "등기구 수", "mappingStatus": "BLOCKED", "legacyEstimatorCandidateIds": [], "blockReason": "대표 직종이 전기 관련 직종으로만 기재되어 있어 직종 코드가 필요하다." },
+    { "sourceWorkItemId": "LGT-02", "canonicalWorkItemId": "work-item:LGT-02", "space": "전체", "workCategory": "조명", "name": "간접조명 LED", "sourceUnit": "m", "canonicalUnit": "M", "quantityBasis": "LED 길이", "mappingStatus": "BLOCKED", "legacyEstimatorCandidateIds": [], "blockReason": "대표 직종이 전기 관련 직종으로만 기재되어 있어 직종 코드가 필요하다." },
+    { "sourceWorkItemId": "HVAC-01", "canonicalWorkItemId": "work-item:HVAC-01", "space": "전체", "workCategory": "설비", "name": "시스템에어컨/냉난방 보조", "sourceUnit": "대", "canonicalUnit": "UNIT", "quantityBasis": "대수", "mappingStatus": "BLOCKED", "legacyEstimatorCandidateIds": [], "blockReason": "MVP 계산여부 N이며 별도 전문견적 권장으로 표시되어 있다." },
+    { "sourceWorkItemId": "CLN-01", "canonicalWorkItemId": "work-item:CLN-01", "space": "전체", "workCategory": "마감", "name": "준공청소", "sourceUnit": "㎡", "canonicalUnit": "M2", "quantityBasis": "전용/공사면적", "mappingStatus": "UNVERIFIED", "legacyEstimatorCandidateIds": [] }
+  ],
+  "legacyEstimatorMappings": [
+    { "legacyWorkItemId": "D01", "legacyName": "일반 내부 철거", "catalogCandidateIds": ["DEM-01", "DEM-02", "DEM-03", "DEM-04", "DEM-05"], "mappingStatus": "PARTIAL", "reason": "한 개의 일반 철거 항목이 공간과 철거 대상별 5개 항목으로 분해된다." },
+    { "legacyWorkItemId": "C01", "legacyName": "가벽/천장 목공", "catalogCandidateIds": ["CAR-01", "CAR-02", "CAR-03", "CAR-04"], "mappingStatus": "PARTIAL", "reason": "가벽·천장 외 문틀·현관 보강까지 후보 범위가 넓어 항목별 확인이 필요하다." },
+    { "legacyWorkItemId": "W01", "legacyName": "욕실 바닥·벽 방수", "catalogCandidateIds": ["WAT-01", "WAT-02", "WAT-03"], "mappingStatus": "PARTIAL", "reason": "욕실 바닥·벽은 직접 대응하지만 발코니 방수는 legacy 범위를 넘어설 수 있다." },
+    { "legacyWorkItemId": "P01", "legacyName": "몰탈/바탕면 정리", "catalogCandidateIds": ["PLS-01", "PLS-02"], "mappingStatus": "PARTIAL", "reason": "바닥 레벨링과 욕실 구배 미장으로 분해된다." },
+    { "legacyWorkItemId": "T01", "legacyName": "벽·바닥 타일 시공", "catalogCandidateIds": ["TIL-01", "TIL-02", "TIL-03", "TIL-04", "TIL-05"], "mappingStatus": "PARTIAL", "reason": "공간과 벽·바닥에 따라 5개 항목으로 분해된다." },
+    { "legacyWorkItemId": "F01", "legacyName": "벽·천장 도장", "catalogCandidateIds": ["PNT-01", "PNT-02", "PNT-03"], "mappingStatus": "PARTIAL", "reason": "문·몰딩 도장은 legacy 설명 범위를 넘어설 수 있다." },
+    { "legacyWorkItemId": "I01", "legacyName": "실내 마감/수장", "catalogCandidateIds": ["FLR-01", "FLR-02", "FIL-01", "FIL-02", "FIL-03", "KIT-01", "KIT-02", "KIT-03", "KIT-04", "STO-01", "STO-02"], "mappingStatus": "UNVERIFIED", "reason": "legacy 항목이 지나치게 넓고 바닥·필름·가구·가전의 경계가 불명확하다." },
+    { "legacyWorkItemId": "P02", "legacyName": "벽·천장 도배", "catalogCandidateIds": ["WAL-01", "WAL-02"], "mappingStatus": "PARTIAL", "reason": "벽과 천장 항목으로 분해된다." },
+    { "legacyWorkItemId": "PL01", "legacyName": "내부 급배수 배관", "catalogCandidateIds": ["PLB-01", "PLB-02", "PLB-03"], "mappingStatus": "PARTIAL", "reason": "급수·배수·주방 위치조정으로 분해된다." },
+    { "legacyWorkItemId": "WD01", "legacyName": "창/문 설치", "catalogCandidateIds": ["DOR-01", "DOR-02", "WIN-01"], "mappingStatus": "PARTIAL", "reason": "방문·중문·창호로 분해되고 단위도 개·개소·㎡로 다르다." }
+  ],
+  "catalogIdsWithoutLegacyEstimatorCandidate": [
+    "SAN-01", "SAN-02", "SAN-03", "ELE-01", "ELE-02", "LGT-01", "LGT-02", "HVAC-01", "CLN-01"
+  ],
+  "globalLimitations": [
+    "Cost_Items_v02의 50개 항목은 품셈 검증상태가 모두 원문 매핑 필요이다.",
+    "Work_Items의 10개 항목은 품 상태가 모두 프로토타입 가정이며 재료비는 0, 상태는 미입력이다.",
+    "수량 실측, 자재 가격, 제품 등급, 지역, 세금, 유효기간, 폐기물·양중 등 현장 비용이 확정되지 않았다.",
+    "이 mapping은 taxonomy 연결 초안이며 실제 견적 단가나 공식 적산 근거가 아니다."
+  ]
+}

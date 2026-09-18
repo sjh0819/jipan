@@ -1,0 +1,131 @@
+{
+  "schemaVersion": "jipan.project-spec/0.1",
+  "documentType": "JIPAN_PROJECT_SPEC",
+  "projectId": "project:demo-001",
+  "specVersion": "0.1.0",
+  "specHash": "sha256:603376602f76b36859dc08b04c99c276fad289a02b88b5119ec8a63965c63c8b",
+  "status": "APPROVED",
+  "home": {
+    "apartmentId": "apartment:pangyo9",
+    "complexName": "판교원마을9단지 예시",
+    "address": "경기도 성남시 분당구 예시 주소",
+    "unitTypeId": "unit-type:pangyo9-96a",
+    "area": {
+      "exclusiveM2": 74.93,
+      "supplyM2": 96.86
+    },
+    "measurementVersion": null,
+    "verificationStatus": "PROTOTYPE"
+  },
+  "customerIntent": {
+    "style": {
+      "styleId": "style:warm-natural",
+      "label": "따뜻한 내추럴"
+    },
+    "needs": ["need:storage", "need:easy-cleaning"],
+    "budget": {
+      "classification": "CUSTOMER_BUDGET",
+      "amount": 50000000,
+      "currency": "KRW",
+      "notes": "고객이 입력한 희망 예산이며 견적이 아니다."
+    },
+    "priority": "priority:total-budget",
+    "mustItems": ["preference:floor-replacement"],
+    "niceItems": ["preference:indirect-lighting"],
+    "keepItems": ["existing:living-window"]
+  },
+  "scope": {
+    "mode": "PARTIAL",
+    "selectedSpaceIds": ["space:living", "space:bathroom-common"],
+    "excludedSpaceIds": ["space:bedroom-2"]
+  },
+  "lineItems": [
+    {
+      "lineItemId": "line-item:floor-001",
+      "spaceId": "space:living",
+      "workCategoryId": "work-category:floor",
+      "workItemId": "work-item:FLR-01",
+      "requirement": "INCLUDED",
+      "material": {
+        "selectionStatus": "SELECTED",
+        "materialId": "material:engineered-flooring-oak",
+        "gradeId": "material-grade:standard",
+        "productId": null
+      },
+      "optionIds": ["option:full-replacement"],
+      "quantity": {
+        "status": "VERIFIED",
+        "value": 60,
+        "unit": "M2",
+        "basis": "UNIT_PLAN",
+        "sourceRef": "measurement:demo-plan-v1"
+      },
+      "includedWorkIds": ["included:basic-demolition", "included:installation"],
+      "excludedWorkIds": ["excluded:floor-leveling"],
+      "siteVerificationRequired": true,
+      "selectionRefs": ["vr-selection:living-floor-001"]
+    },
+    {
+      "lineItemId": "line-item:bath-waterproof-001",
+      "spaceId": "space:bathroom-common",
+      "workCategoryId": "work-category:waterproofing",
+      "workItemId": "work-item:WAT-01",
+      "requirement": "INCLUDED",
+      "material": {
+        "selectionStatus": "TO_VERIFY",
+        "materialId": null,
+        "gradeId": null,
+        "productId": null
+      },
+      "optionIds": [],
+      "quantity": {
+        "status": "TO_VERIFY",
+        "value": null,
+        "unit": "M2",
+        "basis": "SITE_MEASUREMENT",
+        "sourceRef": null
+      },
+      "includedWorkIds": ["included:surface-preparation", "included:waterproofing"],
+      "excludedWorkIds": [],
+      "siteVerificationRequired": true,
+      "selectionRefs": []
+    }
+  ],
+  "vrSelections": [
+    {
+      "selectionId": "vr-selection:living-floor-001",
+      "classification": "VR_SELECTION",
+      "sceneId": "vr-scene:living-room",
+      "hotspotId": "vr-hotspot:living-floor",
+      "optionId": "option:full-replacement",
+      "materialId": "material:engineered-flooring-oak",
+      "linkedLineItemIds": ["line-item:floor-001"],
+      "selectedAt": "2026-09-18T01:00:00Z"
+    }
+  ],
+  "estimate": {
+    "estimateId": "estimate:prototype-001",
+    "classification": "PROTOTYPE_SAMPLE",
+    "currency": "KRW",
+    "lowAmount": 47500000,
+    "highAmount": 52500000,
+    "basisVersion": "mvp-budget-restatement-v1",
+    "assumptionIds": ["assumption:customer-budget-plus-sample-options"],
+    "excludedCostIds": ["excluded-cost:site-adjustment"],
+    "generatedAt": "2026-09-18T01:05:00Z",
+    "validUntil": null
+  },
+  "approval": {
+    "status": "APPROVED",
+    "customerApprovedAt": "2026-09-18T01:10:00Z",
+    "approvedSpecVersion": "0.1.0",
+    "approvedSpecHash": "sha256:603376602f76b36859dc08b04c99c276fad289a02b88b5119ec8a63965c63c8b"
+  },
+  "versionMetadata": {
+    "createdAt": "2026-09-18T00:50:00Z",
+    "createdBy": "actor:prototype-user",
+    "previousSpecVersion": null,
+    "changeReason": "JIPAN-001 정상 fixture",
+    "immutableAfterApproval": true
+  }
+}

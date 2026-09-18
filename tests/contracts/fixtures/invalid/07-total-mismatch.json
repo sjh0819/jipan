@@ -1,0 +1,7 @@
+{
+  "caseId": "contractor-quote-total-mismatch",
+  "target": "contractorQuote",
+  "baseFixture": "../valid/contractor-quote.json",
+  "mutation": { "operation": "set", "path": "total", "value": 19999999 },
+  "expectedErrorCode": "QUOTE_TOTAL_MISMATCH"
+}

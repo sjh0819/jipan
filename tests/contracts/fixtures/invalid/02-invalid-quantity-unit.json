@@ -1,0 +1,7 @@
+{
+  "caseId": "invalid-quantity-unit",
+  "target": "projectSpec",
+  "baseFixture": "../valid/project-spec.json",
+  "mutation": { "operation": "set", "path": "lineItems.0.quantity.unit", "value": "SQM_INVALID" },
+  "expectedErrorCode": "SCHEMA_ENUM"
+}
