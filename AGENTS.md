@@ -301,3 +301,12 @@ CRITICAL 문제가 발견되면 영향과 수정 필요성을 먼저 보고하�
 - 관련 정적 검사와 브라우저 회귀검증을 실행했거나 NOT TESTED 사유를 명시했다.
 - FAIL이 없다.
 - rollback 방법이 있다.
+
+## 19. Session / Multi-PC Continuity
+
+- 새 컴퓨터 또는 새 Codex 세션은 이 문서 다음에 [`docs/PROJECT_HANDOFF.md`](docs/PROJECT_HANDOFF.md)와 [`docs/CODEBASE_BASELINE.md`](docs/CODEBASE_BASELINE.md)를 읽고 시작한다.
+- 작업 전 current branch, local HEAD, working tree, origin URL과 remote branch의 ahead/behind/diverged 상태를 확인한다.
+- 다른 컴퓨터의 변경이 있을 수 있으므로 무조건 `pull`하거나 자동 병합하지 않는다. local 변경이나 divergence가 있으면 파일을 수정하지 말고 사용자에게 보고한다.
+- repository의 commit, schema, tests와 문서를 source of truth로 사용한다. 채팅 기록이나 Agent의 기억을 repository 상태보다 우선하지 않는다.
+- 주요 기능, architecture/schema, 제품 결정, known issue, dependency, Git workflow 또는 다음 우선순위가 바뀌면 `PROJECT_HANDOFF.md` 갱신 여부를 판단한다.
+- 컴퓨터를 이동하기 전 승인된 변경을 테스트·commit·push하고 local HEAD와 remote HEAD가 같은지 확인한다. FAIL이나 미완료 변경을 무리하게 동기화하지 않는다.
